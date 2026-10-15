@@ -1,0 +1,34 @@
+/* Barcha shablonlar uchun umumiy asos. Har bir shablon --t-* o'zgaruvchilarini o'zi beradi. */
+.invite {
+  --t-bg: #fff;
+  --t-ink: #1d1d1f;
+  --t-muted: #6b6b70;
+  --t-accent: #b8893b;
+  --t-line: rgba(0, 0, 0, .1);
+  --t-card: #fff;
+  --t-field: #fff;
+  --t-btn-bg: #1d1d1f;
+  --t-btn-ink: #fff;
+  --t-display: Georgia, serif;
+  --t-body: system-ui, sans-serif;
+  min-height: 100vh;
+  background: var(--t-bg);
+  color: var(--t-ink);
+  font-family: var(--t-body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
+  position: relative;
+}
+.invite *, .invite *::before, .invite *::after { box-sizing: border-box; }
+.invite a { color: inherit; }
+.invite :where(button, input, textarea, select) { font: inherit; color: inherit; }
+.invite button { cursor: pointer; }
+.invite :focus-visible { outline: 2px solid var(--t-accent); outline-offset: 3px; }
+.invite img { max-width: none; }
+body { margin: 0; }
+
+.invite-loading { position: fixed; inset: 0; background: #0e0c0f; }
+.invite-loading::after { content: ""; position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .15); border-top-color: rgba(255, 255, 255, .7); animation: fxSpin .9s linear infinite; }
