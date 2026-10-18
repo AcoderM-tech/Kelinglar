@@ -1,0 +1,141 @@
+.dashboard-shell {
+  --serif: "Bodoni Moda", "Instrument Serif", "Playfair Display", Georgia, serif;
+  --sans: "Public Sans", "Onest", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --mono: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  /* Asl Landing Ranglari */
+  --ds-brand: #791a2e;
+  --ds-brand-hover: #611324;
+  --ds-brand-light: rgba(121, 26, 46, 0.08);
+  --ds-brand-border: rgba(121, 26, 46, 0.16);
+
+  --ds-gold: #c59b27;
+  --ds-gold-hover: #b0891f;
+  --ds-gold-light: rgba(197, 155, 39, 0.12);
+  --ds-gold-border: rgba(197, 155, 39, 0.25);
+
+  /* Foydalanuvchi yuborgan 2-rasmdagi aniq Sidebar foni: #201b20 */
+  --ds-sidebar-bg: #201b20;
+  --ds-sidebar-text: #a89fa8;
+  --ds-sidebar-hover: rgba(255, 255, 255, 0.06);
+  --ds-sidebar-active-bg: #791a2e;
+  --ds-sidebar-active-color: #ffffff;
+  --ds-sidebar-border: rgba(255, 255, 255, 0.08);
+
+  /* Foydalanuvchi yuborgan 1-rasmdagi aniq Dashboard sahifalari foni: #f6f1ea */
+  --ds-bg: #f6f1ea;
+  --ds-card: #ffffff;
+  --ds-border: #e3ded6;
+  --ds-border-light: #ece7df;
+
+  --ds-text: #697a8d;
+  --ds-heading: #443c44;
+  --ds-muted: #9e959e;
+
+  /* Sneat Status Pastel Ranglari */
+  --ds-success: #71dd37;
+  --ds-success-bg: rgba(113, 221, 55, 0.16);
+  --ds-danger: #ff3e1d;
+  --ds-danger-bg: rgba(255, 62, 29, 0.16);
+  --ds-warn: #ffab00;
+  --ds-warn-bg: rgba(255, 171, 0, 0.16);
+  --ds-info: #03c3ec;
+  --ds-info-bg: rgba(3, 195, 236, 0.16);
+
+  /* Sneat Geometry & Shadows */
+  --ds-radius-sm: 4px;
+  --ds-radius: 6px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 8px;
+  --ds-radius-full: 9999px;
+  --ds-shadow-card: 0 2px 6px 0 rgba(44, 38, 44, 0.07);
+  --ds-shadow-hover: 0 4px 16px 0 rgba(44, 38, 44, 0.11);
+
+  color: var(--ds-text);
+  background-color: var(--ds-bg);
+  font: 400 14px/1.53 var(--sans);
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dashboard-shell *,
+.dashboard-shell *::before,
+.dashboard-shell *::after {
+  box-sizing: border-box;
+}
+
+.dashboard-shell :where(button, input, select, textarea) {
+  font-family: var(--sans);
+}
+
+.dashboard-shell :where(button:not(:disabled)) { cursor: pointer; }
+.dashboard-shell :where(button:disabled) { cursor: not-allowed; }
+.dashboard-shell :where(img) { display: block; max-width: 100%; }
+
+/* Core Sneat Components (Available across all dashboard sub-pages) */
+.dashboard-shell .sneat-card {
+  background: var(--ds-card, #ffffff);
+  border-radius: var(--ds-radius);
+  border: 1px solid var(--ds-border-light);
+  box-shadow: var(--ds-shadow-card);
+  padding: 24px;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.dashboard-shell .sneat-card:hover {
+  box-shadow: var(--ds-shadow-hover);
+}
+
+.dashboard-shell .sneat-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.dashboard-shell .btn-sneat-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--ds-brand);
+  color: #ffffff;
+  padding: 9px 18px;
+  border-radius: var(--ds-radius);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.dashboard-shell .btn-sneat-primary:hover {
+  background: var(--ds-brand-hover);
+  color: #ffffff;
+}
+
+.dashboard-shell .btn-sneat-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #ffffff;
+  color: var(--ds-heading);
+  padding: 8px 16px;
+  border-radius: var(--ds-radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid var(--ds-border);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.dashboard-shell .btn-sneat-outline:hover {
+  background: #fbfbfd;
+  border-color: var(--ds-brand);
+  color: var(--ds-brand);
+}
+

@@ -1,0 +1,478 @@
+/* ==========================================================================
+   OFFICIAL SNEAT BILLING & PRICING
+   Tariflar va To'lovlar sahifasi — toza va zamonaviy Sneat dizayni
+   ========================================================================== */
+
+.dp-billing-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Page Header */
+.dp-billing-page .dp-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dp-billing-page .dp-page-header h2 {
+  margin: 0 0 4px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ds-heading);
+}
+
+.dp-billing-page .dp-page-header p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ds-muted);
+}
+
+/* ==========================================================================
+   1. Stat Metric Cards Grid
+   ========================================================================== */
+.dp-billing-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.dp-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 24px;
+  background: var(--ds-card, #ffffff);
+  border-radius: var(--ds-radius);
+  border: 1px solid var(--ds-border-light);
+  box-shadow: var(--ds-shadow-card);
+  transition: all 0.2s ease;
+}
+
+.dp-stat-card:hover {
+  box-shadow: var(--ds-shadow-hover);
+}
+
+.dp-stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.dp-stat-icon.brand {
+  background: var(--ds-brand-light);
+  color: var(--ds-brand);
+}
+
+.dp-stat-icon.success {
+  background: var(--ds-success-bg);
+  color: #71dd37;
+}
+
+.dp-stat-icon.warning {
+  background: var(--ds-warn-bg);
+  color: #ffab00;
+}
+
+.dp-stat-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dp-stat-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ds-muted);
+}
+
+.dp-stat-val {
+  margin: 2px 0 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ds-heading);
+}
+
+.dp-stat-info small {
+  font-size: 0.75rem;
+  color: var(--ds-muted);
+}
+
+/* ==========================================================================
+   2. Pricing Plans Bento (Tariflar imkoniyatlari)
+   ========================================================================== */
+.dp-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dp-section-head h4 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--ds-heading);
+}
+
+.dp-section-head small {
+  font-size: 0.8125rem;
+  color: var(--ds-muted);
+}
+
+.billing-plans-bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 900px;
+  gap: 20px;
+}
+
+.dp-plan-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--ds-card, #ffffff);
+  border: 1px solid var(--ds-border-light);
+  border-radius: var(--ds-radius);
+  padding: 24px;
+  box-shadow: var(--ds-shadow-card);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dp-plan-card:hover {
+  box-shadow: var(--ds-shadow-hover);
+  border-color: var(--ds-border);
+}
+
+.dp-plan-card.selected {
+  border-color: var(--ds-brand);
+  box-shadow: 0 0 0 2px var(--ds-brand), var(--ds-shadow-hover);
+}
+
+.plan-card-top {
+  display: flex;
+  flex-direction: column;
+}
+
+.plan-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.plan-name-badge {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ds-brand);
+}
+
+.plan-check-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 50rem;
+  background: var(--ds-brand);
+  color: #ffffff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+.plan-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.plan-price-row strong {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: var(--ds-heading);
+  line-height: 1.1;
+}
+
+.plan-price-row .currency {
+  font-size: 0.8125rem;
+  color: var(--ds-muted);
+}
+
+.plan-tagline {
+  margin: 0 0 16px;
+  font-size: 0.8125rem;
+  color: var(--ds-text);
+  line-height: 1.5;
+}
+
+.plan-features-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 0;
+  border-top: 1px solid var(--ds-border-light);
+  border-bottom: 1px solid var(--ds-border-light);
+  margin-bottom: 20px;
+  flex: 1;
+}
+
+.plan-feature-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.8125rem;
+  color: var(--ds-text);
+  line-height: 1.4;
+}
+
+.feature-check {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ds-success-bg);
+  color: #71dd37;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.plan-select-btn {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--ds-radius);
+  border: 1px solid var(--ds-border-light);
+  background: #fbfbfd;
+  color: var(--ds-heading);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  display: block;
+  transition: all 0.16s ease;
+}
+
+.plan-select-btn:hover {
+  background: #f1eff5;
+  border-color: var(--ds-brand);
+  color: var(--ds-brand);
+}
+
+.plan-select-btn.active {
+  background: var(--ds-brand);
+  border-color: var(--ds-brand);
+  color: #ffffff;
+}
+
+.plan-select-btn.active:hover {
+  background: var(--ds-brand-hover);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   3. Payments History Card & Table
+   ========================================================================== */
+.dp-billing-history-card {
+  padding: 24px;
+  background: var(--ds-card, #ffffff);
+  border-radius: var(--ds-radius);
+  border: 1px solid var(--ds-border-light);
+  box-shadow: var(--ds-shadow-card);
+}
+
+.dp-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.dp-card-head-title h3 {
+  margin: 0 0 2px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--ds-heading);
+}
+
+.dp-card-head-title small {
+  font-size: 0.8125rem;
+  color: var(--ds-muted);
+}
+
+.dp-metric-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+}
+
+.dp-metric-badge.brand {
+  background: var(--ds-brand-light);
+  color: var(--ds-brand);
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.dp-billing-page .table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.dp-billing-page .table th,
+.dp-billing-page .table td {
+  padding: 14px 16px;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--ds-border-light);
+}
+
+.dp-billing-page .table thead th {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ds-muted);
+  background: #faf8f5;
+  border-top: 1px solid var(--ds-border-light);
+}
+
+.dp-billing-page .table tbody tr:hover {
+  background: rgba(0, 0, 0, 0.015);
+}
+
+/* Status Badges */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bg-label-primary {
+  background: var(--ds-brand-light);
+  color: var(--ds-brand);
+}
+
+.bg-label-secondary {
+  background: #eae5de;
+  color: var(--ds-heading);
+}
+
+.bg-label-success {
+  background: var(--ds-success-bg);
+  color: #71dd37;
+}
+
+.bg-label-warning {
+  background: var(--ds-warn-bg);
+  color: #ffab00;
+}
+
+.bg-label-info {
+  background: var(--ds-info-bg);
+  color: #03c3ec;
+}
+
+/* Utilities */
+.text-muted {
+  color: var(--ds-muted) !important;
+}
+
+.small {
+  font-size: 0.8125rem;
+}
+
+.mt-3 {
+  margin-top: 16px;
+}
+
+.mt-4 {
+  margin-top: 24px;
+}
+
+.mb-0 {
+  margin-bottom: 0;
+}
+
+.py-4 {
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* ==========================================================================
+   Responsive Adaptations
+   ========================================================================== */
+@media (max-width: 992px) {
+  .dp-billing-stats-grid,
+  .billing-plans-bento {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .dp-billing-page .dp-billing-history-card {
+    padding: 16px;
+  }
+
+  .dp-billing-page .table-responsive {
+    overflow: visible;
+  }
+
+  .dp-billing-page .table,
+  .dp-billing-page .table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .dp-billing-page .table thead {
+    display: none;
+  }
+
+  .dp-billing-page .table tbody tr {
+    display: block;
+    padding: 14px 0;
+    border-top: 1px solid var(--ds-border-light);
+  }
+
+  .dp-billing-page .table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+    padding: 7px 0;
+    border: 0;
+  }
+
+  .dp-billing-page .table td:first-child,
+  .dp-billing-page .table td[colspan] {
+    display: block;
+    padding-top: 0;
+  }
+
+  .dp-billing-page .table td[data-label]::before {
+    content: attr(data-label);
+    color: var(--ds-muted);
+    font-size: 12px;
+    font-weight: 600;
+  }
+}

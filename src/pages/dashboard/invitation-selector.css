@@ -1,0 +1,200 @@
+/* ==========================================================================
+   OFFICIAL SNEAT INVITATION SELECTOR (HERO DROPDOWN & SWITCHER BAR)
+   ========================================================================== */
+.sneat-invitation-picker-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 22px;
+  background: var(--ds-card);
+  border: 1px solid var(--ds-border-light);
+  border-radius: var(--ds-radius-md);
+  box-shadow: var(--ds-shadow-card);
+  flex-wrap: wrap;
+  transition: all 0.2s ease;
+}
+
+.inv-picker-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.inv-picker-avatar-box {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--ds-radius);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.inv-picker-avatar-box.brand {
+  background: var(--ds-brand-light);
+  color: var(--ds-brand);
+}
+
+.inv-picker-avatar-box.success {
+  background: var(--ds-success-bg);
+  color: var(--ds-success);
+}
+
+.inv-picker-avatar-box.warning {
+  background: var(--ds-warn-bg);
+  color: var(--ds-warn);
+}
+
+.inv-picker-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.inv-picker-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.inv-picker-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ds-muted);
+}
+
+.inv-picker-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ds-heading);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.01em;
+}
+
+.inv-picker-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  color: var(--ds-muted);
+  flex-wrap: wrap;
+}
+
+.inv-picker-meta .dot-sep {
+  opacity: 0.5;
+  font-size: 0.75rem;
+}
+
+.inv-picker-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.inv-picker-select-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.inv-picker-select-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--ds-muted);
+  pointer-events: none;
+}
+
+.inv-picker-select {
+  padding: 8px 36px 8px 34px !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  color: var(--ds-heading) !important;
+  background-color: #ffffff !important;
+  border: 1px solid var(--ds-border) !important;
+  border-radius: var(--ds-radius) !important;
+  min-width: 240px;
+  max-width: 340px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23707887' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px;
+}
+
+.inv-picker-select:hover,
+.inv-picker-select:focus {
+  border-color: var(--ds-brand) !important;
+  box-shadow: 0 0 0 3px rgba(121, 26, 46, 0.12) !important;
+  outline: none;
+}
+
+.inv-picker-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.inv-picker-actions .btn-sneat-outline.sm {
+  padding: 7px 12px;
+  font-size: 0.8125rem;
+}
+
+.inv-picker-actions .btn-sneat-primary.sm {
+  padding: 7px 14px;
+  font-size: 0.8125rem;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .sneat-invitation-picker-card {
+    padding: 14px 16px;
+    gap: 14px;
+  }
+
+  .inv-picker-left {
+    flex: 1 1 100%;
+  }
+
+  .inv-picker-right {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .inv-picker-select-group {
+    width: 100%;
+  }
+
+  .inv-picker-select {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .inv-picker-actions {
+    display: flex;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .inv-picker-actions > * {
+    flex: 1;
+    justify-content: center;
+  }
+}

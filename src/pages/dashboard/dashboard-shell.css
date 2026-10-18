@@ -1,0 +1,603 @@
+/* ==========================================================================
+   OFFICIAL SNEAT DASHBOARD SHELL (DARK VELVET SIDEBAR WITH COLLAPSE TOGGLE)
+   ========================================================================== */
+.dashboard-shell {
+  display: flex;
+  min-height: 100dvh;
+  background-color: var(--ds-bg);
+}
+
+.dashboard-menu-backdrop,
+.mobile-menu-close {
+  display: none;
+}
+
+/* ==========================================================================
+   SIDEBAR (Dark Velvet with Sneat Active Pill)
+   ========================================================================== */
+.dashboard-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  width: 260px;
+  padding: 16px 14px 14px;
+  background: var(--ds-sidebar-bg);
+  border-right: 1px solid var(--ds-sidebar-border);
+  box-shadow: 0 0 15px 0 rgba(0, 0, 0, 0.2);
+  transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1), padding 0.25s ease;
+}
+
+.dashboard-brand-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px 18px;
+  border-bottom: 1px solid var(--ds-sidebar-border);
+}
+
+.dashboard-brand-wrap .kl-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.dashboard-brand-wrap .kl-brand-seal {
+  width: 28px;
+  height: 28px;
+}
+
+.dashboard-brand-wrap .kl-brand-word {
+  font-family: var(--serif);
+  font-size: 21px;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.dashboard-brand-wrap .kl-brand-word i {
+  color: var(--ds-gold);
+  font-style: italic;
+}
+
+.sidebar-collapse-btn {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.sidebar-collapse-btn:hover {
+  background: var(--ds-brand);
+  border-color: var(--ds-brand);
+}
+
+/* Nav Items: Absolutely NO underlines */
+.dashboard-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 14px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.dashboard-nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--ds-radius-md);
+  color: var(--ds-sidebar-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none !important;
+  border-bottom: none !important;
+  transition: all 0.16s ease;
+}
+
+.dashboard-nav a:hover,
+.dashboard-nav a:focus,
+.dashboard-nav a:active {
+  text-decoration: none !important;
+  border-bottom: none !important;
+}
+
+.dashboard-nav a svg {
+  color: var(--ds-sidebar-text);
+  flex-shrink: 0;
+  transition: color 0.16s ease;
+}
+
+.dashboard-nav a span.nav-label {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-decoration: none !important;
+}
+
+.nav-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 50rem;
+  background: var(--ds-danger);
+  color: #ffffff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  font-family: var(--mono);
+}
+
+.dashboard-nav a:hover {
+  background: var(--ds-sidebar-hover);
+  color: #ffffff;
+}
+
+.dashboard-nav a:hover svg {
+  color: #ffffff;
+}
+
+/* Sneat Signature Active State: Filled Brand Pill */
+.dashboard-nav a.active {
+  background: var(--ds-brand);
+  color: #ffffff !important;
+  font-weight: 600;
+  box-shadow: 0 2px 6px 0 rgba(121, 26, 46, 0.45);
+  text-decoration: none !important;
+}
+
+.dashboard-nav a.active svg {
+  color: #ffffff;
+}
+
+.dashboard-nav a.active .nav-badge {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+/* Sidebar Footer / User Profile */
+.dashboard-sidebar-bottom {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--ds-sidebar-border);
+}
+
+.sidebar-account-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--ds-radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.account-avatar-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid var(--ds-gold);
+  flex-shrink: 0;
+}
+
+.account-avatar-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.account-details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.account-name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.account-plan {
+  font-size: 0.6875rem;
+  color: var(--ds-sidebar-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.account-exit-btn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: var(--ds-radius-sm);
+  background: transparent;
+  color: var(--ds-sidebar-text);
+  transition: all 0.16s ease;
+  flex-shrink: 0;
+}
+
+.account-exit-btn:hover {
+  background: var(--ds-danger-bg);
+  color: var(--ds-danger);
+}
+
+/* ==========================================================================
+   WORKSPACE & TOPBAR (Sneat Floating Navbar)
+   ========================================================================== */
+.dashboard-workspace {
+  width: calc(100% - 260px);
+  min-width: 0;
+  margin-left: 260px;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1), margin-left 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dashboard-topbar {
+  position: sticky;
+  top: 12px;
+  margin: 12px 32px 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 56px;
+  padding: 0 20px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: var(--ds-radius-md);
+  border: 1px solid var(--ds-border-light);
+  box-shadow: var(--ds-shadow-card);
+}
+
+.dashboard-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar-toggle-sidebar-btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--ds-heading);
+  border-radius: var(--ds-radius-sm);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.topbar-toggle-sidebar-btn:hover {
+  background: #fbfbfd;
+  color: var(--ds-brand);
+}
+
+.dashboard-topbar-crumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+}
+
+.crumb-root {
+  color: var(--ds-muted);
+  font-weight: 500;
+}
+
+.crumb-sep {
+  color: var(--ds-border);
+  font-size: 0.75rem;
+}
+
+.crumb-current {
+  color: var(--ds-heading);
+  font-weight: 600;
+}
+
+.crumb-current-mobile {
+  display: none;
+}
+
+.dashboard-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar-preview-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ds-brand);
+  background: var(--ds-brand-light);
+  border: 1px solid var(--ds-brand-border);
+  border-radius: var(--ds-radius-full);
+  text-decoration: none;
+  transition: all 0.16s ease;
+}
+
+.topbar-preview-link:hover {
+  background: rgba(121, 26, 46, 0.14);
+}
+
+.topbar-notify-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--ds-border-light);
+  background: #fbfbfd;
+  color: var(--ds-text);
+  transition: all 0.16s ease;
+}
+
+.topbar-notify-btn:hover {
+  color: var(--ds-heading);
+  background: #ffffff;
+}
+
+.notify-indicator {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ds-danger);
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+/* ==========================================================================
+   COLLAPSED STATE (Mini Sidebar)
+   ========================================================================== */
+.sidebar-collapsed .dashboard-sidebar {
+  width: 78px;
+  padding: 16px 10px;
+}
+
+.sidebar-collapsed .dashboard-brand-wrap .kl-brand-word,
+.sidebar-collapsed .dashboard-nav a span.nav-label,
+.sidebar-collapsed .nav-badge,
+.sidebar-collapsed .account-details,
+.sidebar-collapsed .account-exit-btn {
+  display: none !important;
+}
+
+.sidebar-collapsed .dashboard-brand-wrap {
+  justify-content: center;
+  padding: 0 0 14px;
+}
+
+.sidebar-collapsed .sidebar-collapse-btn {
+  display: none;
+}
+
+.sidebar-collapsed .dashboard-nav a {
+  justify-content: center;
+  padding: 12px 0;
+}
+
+.sidebar-collapsed .sidebar-account-row {
+  justify-content: center;
+  padding: 6px 0;
+  border: none;
+  background: transparent;
+}
+
+.sidebar-collapsed .dashboard-workspace {
+  width: calc(100% - 78px);
+  margin-left: 78px;
+}
+
+/* ==========================================================================
+   CONTENT WRAPPER
+   ========================================================================== */
+.dashboard-content {
+  flex: 1;
+  padding: 24px 32px 48px;
+  max-width: 1560px;
+  width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .dashboard-sidebar {
+    width: 78px;
+    padding: 14px 8px;
+  }
+  .dashboard-brand-wrap .kl-brand-word,
+  .dashboard-nav a span,
+  .nav-badge,
+  .account-details,
+  .dashboard-sidebar-bottom,
+  .sidebar-collapse-btn {
+    display: none;
+  }
+  .dashboard-workspace {
+    width: calc(100% - 78px);
+    margin-left: 78px;
+  }
+  .dashboard-topbar {
+    margin: 10px 16px 0;
+    padding: 0 16px;
+  }
+  .dashboard-content {
+    padding: 18px 16px 36px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .dashboard-shell,
+  .dashboard-workspace,
+  .sidebar-collapsed .dashboard-workspace {
+    width: 100%;
+    min-width: 0;
+    margin-left: 0;
+  }
+
+  .dashboard-sidebar,
+  .sidebar-collapsed .dashboard-sidebar {
+    width: min(320px, calc(100vw - 48px));
+    max-width: 100%;
+    padding: 18px 14px max(18px, env(safe-area-inset-bottom));
+    z-index: 51;
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition: transform 0.25s ease, visibility 0.25s ease;
+  }
+
+  .mobile-menu-open .dashboard-sidebar {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .dashboard-menu-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    width: 100%;
+    border: 0;
+    background: rgba(22, 16, 23, 0.55);
+  }
+
+  .mobile-menu-open .dashboard-menu-backdrop {
+    display: block;
+  }
+
+  .dashboard-brand-wrap,
+  .sidebar-collapsed .dashboard-brand-wrap {
+    justify-content: space-between;
+    padding: 4px 8px 16px;
+  }
+
+  .dashboard-brand-wrap .kl-brand-word,
+  .sidebar-collapsed .dashboard-brand-wrap .kl-brand-word,
+  .dashboard-nav a span.nav-label,
+  .sidebar-collapsed .dashboard-nav a span.nav-label,
+  .nav-badge,
+  .account-details,
+  .sidebar-collapsed .account-details,
+  .sidebar-collapsed .account-exit-btn {
+    display: flex !important;
+  }
+
+  .dashboard-sidebar-bottom {
+    display: block !important;
+  }
+
+  .sidebar-collapsed .sidebar-account-row {
+    justify-content: flex-start;
+    padding: 8px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .dashboard-nav a,
+  .sidebar-collapsed .dashboard-nav a {
+    justify-content: flex-start;
+    min-height: 44px;
+    padding: 11px 14px;
+  }
+
+  .mobile-menu-close {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--ds-radius-sm);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    font-size: 24px;
+    line-height: 1;
+  }
+
+  .dashboard-topbar {
+    top: 8px;
+    height: 52px;
+    margin: 8px 12px 0;
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .dashboard-topbar-left,
+  .dashboard-topbar-crumb {
+    min-width: 0;
+  }
+
+  .dashboard-topbar-crumb {
+    line-height: 1.2;
+  }
+
+  .crumb-root,
+  .crumb-sep,
+  .topbar-preview-link span {
+    display: none;
+  }
+
+  .crumb-current {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .crumb-current-full {
+    display: none;
+  }
+
+  .crumb-current-mobile {
+    display: block;
+  }
+
+  .dashboard-topbar-actions {
+    flex: none;
+    gap: 6px;
+  }
+
+  .topbar-preview-link,
+  .topbar-notify-btn {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+  }
+
+  .dashboard-content {
+    padding: 16px 12px 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-sidebar { transition: none; }
+}

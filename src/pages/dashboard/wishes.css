@@ -1,0 +1,67 @@
+/* ==========================================================================
+   OFFICIAL SNEAT WISHES CARDS
+   ========================================================================== */
+.dp-wishes-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.row-wishes {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+}
+
+.card-wish {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.card-wish.is-hidden {
+  opacity: 0.6;
+  background: #fbfbfd;
+}
+
+.wish-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wish-author {
+  display: flex;
+  flex-direction: column;
+}
+
+.wish-author b {
+  font-size: 0.875rem;
+  color: var(--ds-heading);
+}
+
+.wish-author small {
+  font-size: 0.75rem;
+  color: var(--ds-muted);
+}
+
+.metric-avatar.sm {
+  width: 32px;
+  height: 32px;
+}
+
+.wish-quote {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--ds-text);
+  font-style: italic;
+  flex: 1;
+}
+
+.wish-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid var(--ds-border-light);
+}

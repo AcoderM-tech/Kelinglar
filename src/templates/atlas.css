@@ -1,0 +1,350 @@
+/* ================================================================
+   ATLAS — Samarqand ipagi, suzani va koshin
+   ================================================================ */
+.t-atlas {
+  --t-bg: #0e1233;
+  --t-ink: #f4ecdc;
+  --t-muted: rgba(244, 236, 220, .66);
+  --t-accent: #c9a24b;
+  --t-line: rgba(236, 211, 148, .26);
+  --t-card: #171c4c;
+  --t-field: rgba(255, 255, 255, .04);
+  --t-btn-bg: #c9a24b;
+  --t-btn-ink: #0e1233;
+  --t-display: "Cormorant Garamond", "Cormorant", Georgia, serif;
+  --t-body: "Jost", system-ui, sans-serif;
+  --t-ui: "Jost", system-ui, sans-serif;
+  --t-radius: 4px;
+  --t-flip-bg: #22408f;
+  --t-map-bg: #121741;
+  --t-map-street: #26306a;
+  --t-map-block: #1c2459;
+  --t-map-water: #1b4f6b;
+  --t-map-route: #c9a24b;
+  --at-indigo: #151a44;
+  --at-night: #0b0e2a;
+  --at-cobalt: #22408f;
+  --at-turq: #2f9fb4;
+  --at-pom: #9b1d33;
+  --at-gold: #c9a24b;
+  --at-goldl: #ecd394;
+  --at-ivory: #f4ecdc;
+  background: var(--at-night);
+  font-weight: 300;
+  font-size: 16px;
+}
+.t-atlas .at-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.t-atlas .at-cap {
+  display: block; font: 500 10.5px/1.6 "Cinzel", serif; letter-spacing: .38em; text-transform: uppercase; color: var(--at-goldl);
+}
+.t-atlas .at-cap.light { color: rgba(244, 236, 220, .86); }
+.t-atlas .at-h2 {
+  margin: 0; font: 400 clamp(40px, 11.5vw, 82px)/1 var(--t-display); letter-spacing: -.01em; color: var(--at-ivory); text-wrap: balance;
+}
+.t-atlas .at-h2 em { font-style: italic; color: var(--at-goldl); }
+.t-atlas .at-orn { display: block; width: 180px; height: 20px; margin: 0 auto; overflow: visible; }
+.t-atlas .at-orn path { fill: none; stroke: var(--at-gold); stroke-width: 1.1; }
+.t-atlas .at-sec { position: relative; padding: 110px 22px; text-align: center; }
+
+/* ================= GATE ================= */
+.t-atlas .at-g {
+  position: fixed; inset: 0; z-index: 100; overflow: hidden; cursor: pointer; background: transparent;
+}
+.t-atlas .at-cur {
+  position: absolute; top: 0; bottom: 0; width: 53%; background: var(--at-ikat) 0 0 / 150px auto repeat;
+  will-change: transform; box-shadow: 0 0 60px rgba(0, 0, 0, .55);
+}
+.t-atlas .at-cur.l { left: 0; transform-origin: 0 50%; }
+.t-atlas .at-cur.r { right: 0; transform-origin: 100% 50%; background-position: 75px 120px; }
+/* drapery folds */
+.t-atlas .at-cur-fold {
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg,
+    rgba(0, 0, 0, .42) 0, rgba(0, 0, 0, .08) 7%, rgba(255, 255, 255, .1) 12%, rgba(0, 0, 0, .05) 17%, rgba(0, 0, 0, .42) 24%);
+  mix-blend-mode: multiply;
+}
+.t-atlas .at-cur::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(11, 14, 42, .55), transparent 18%, transparent 78%, rgba(11, 14, 42, .7));
+}
+.t-atlas .at-cur.l::before, .t-atlas .at-cur.r::before {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 18px; z-index: 2;
+  background: linear-gradient(90deg, #8a6a2a, #f3dc9a 40%, #b8913f 70%, #6e5220);
+}
+.t-atlas .at-cur.l::before { right: 0; }
+.t-atlas .at-cur.r::before { left: 0; }
+.t-atlas .at-cur-sheen {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+}
+.t-atlas .at-cur-sheen::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 60%;
+  background: linear-gradient(100deg, transparent, rgba(255, 245, 220, .16) 45%, rgba(255, 245, 220, .26) 50%, transparent);
+  animation: atSheen 5.5s ease-in-out infinite;
+}
+.t-atlas .at-cur.r .at-cur-sheen::before { animation-delay: 1.4s; }
+@keyframes atSheen { 0% { transform: translateX(0); } 60%, 100% { transform: translateX(280%); } }
+.t-atlas .at-g-rod {
+  position: absolute; left: -2%; right: -2%; top: 0; height: 14px; z-index: 3;
+  background: linear-gradient(180deg, #f3dc9a, #a7802f 60%, #5b4318); box-shadow: 0 6px 18px rgba(0, 0, 0, .5);
+}
+.t-atlas .at-g-seal {
+  position: absolute; left: 50%; top: 50%; z-index: 4; width: 132px; height: 132px; margin: -66px; padding: 0; border: 0; border-radius: 50%;
+  background: none; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .55)); animation: atBreath 2.8s ease-in-out infinite;
+}
+.t-atlas .at-g-seal svg { width: 100%; height: 100%; display: block; }
+.t-atlas .at-g-ini {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font: 500 19px/1 "Cinzel", serif; letter-spacing: .08em; color: var(--at-goldl); text-shadow: 0 1px 2px rgba(0, 0, 0, .5);
+}
+@keyframes atBreath { 50% { transform: scale(1.05); } }
+.t-atlas .at-g-copy { position: absolute; left: 0; right: 0; z-index: 4; display: grid; justify-items: center; gap: 8px; text-align: center; padding: 0 24px; pointer-events: none; }
+.t-atlas .at-g-copy.top { top: calc(56px + env(safe-area-inset-top)); }
+.t-atlas .at-g-copy.top .at-cap { padding: 10px 18px; background: rgba(11, 14, 42, .78); border: 1px solid rgba(236, 211, 148, .45); }
+.t-atlas .at-g-copy.bottom { bottom: calc(110px + env(safe-area-inset-bottom)); }
+.t-atlas .at-g-box {
+  display: grid; gap: 6px; justify-items: center; padding: 14px 24px 16px; max-width: 100%;
+  background: rgba(11, 14, 42, .86); box-shadow: inset 0 0 0 1px rgba(236, 211, 148, .5), inset 0 0 0 5px rgba(11, 14, 42, .86), inset 0 0 0 6px rgba(236, 211, 148, .25);
+}
+.t-atlas .at-g-greet { font: italic 400 19px/1 var(--t-display); color: var(--at-goldl); }
+.t-atlas .at-g-names { font: 500 clamp(24px, 7vw, 34px)/1.1 var(--t-display); color: var(--at-ivory); overflow-wrap: anywhere; }
+.t-atlas .at-g-hint {
+  position: absolute; left: 0; right: 0; bottom: calc(46px + env(safe-area-inset-bottom)); z-index: 4; margin: 0; text-align: center;
+  font: 500 11px/1 var(--t-ui); letter-spacing: .3em; text-transform: uppercase; color: var(--at-ivory); text-shadow: 0 2px 8px rgba(0, 0, 0, .9);
+  animation: atHint 2.2s ease-in-out infinite;
+}
+@keyframes atHint { 50% { opacity: .45; } }
+
+/* ================= HERO ================= */
+.t-atlas .at-hero {
+  position: relative; min-height: 100svh; display: grid; place-items: end center; overflow: hidden;
+  padding: 70px 18px 0; isolation: isolate;
+}
+.t-atlas .at-hero-bg { position: absolute; inset: -6% 0; z-index: -2; }
+.t-atlas .at-hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.t-atlas .at-hero-veil {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(80% 60% at 50% 62%, rgba(11, 14, 42, .25), rgba(11, 14, 42, .75) 85%),
+    linear-gradient(180deg, rgba(11, 14, 42, .55), rgba(11, 14, 42, .05) 32%, rgba(11, 14, 42, .85));
+}
+.t-atlas .at-arch {
+  position: relative; width: min(86vw, 450px, calc((100svh - 70px) * .625)); aspect-ratio: 400 / 640; will-change: transform;
+}
+.t-atlas .at-arch-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.t-atlas .at-arch-glass { fill: rgba(14, 18, 51, .84); }
+.t-atlas .at-arch-band { filter: drop-shadow(0 0 1px rgba(0, 0, 0, .4)); }
+.t-atlas .at-arch-line { fill: none; stroke: url(#atGoldG); stroke-width: 2.2; }
+.t-atlas .at-arch-line.thin { stroke-width: .9; opacity: .8; }
+.t-atlas .at-hero-in {
+  position: absolute; left: 13%; right: 13%; top: 17%; bottom: 7%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center;
+}
+.t-atlas .at-hosts { margin: 14px 0 0; font: 500 13px/1.45 var(--t-ui); letter-spacing: .14em; text-transform: uppercase; color: var(--at-ivory); max-width: 22ch; }
+.t-atlas .at-it { margin: 0; font: italic 400 20px/1 var(--t-display); color: var(--t-muted); }
+.t-atlas .at-names {
+  margin: 4px 0; display: flex; flex-direction: column; align-items: center; gap: 0; max-width: 100%;
+  font: italic 500 calc(min(17vw, 84px) * clamp(.5, 7 / var(--at-len), 1))/.95 var(--t-display); letter-spacing: -.01em;
+}
+.t-atlas .at-name { display: block; padding: 0 .06em .08em; overflow-wrap: anywhere; }
+.t-atlas .at-ch { display: inline-block; }
+.t-atlas .at-amp { font: italic 400 .5em/1 var(--t-display); color: var(--at-goldl); margin: -.05em 0; }
+.t-atlas .at-hero-date { margin: 6px 0 0; font: 500 clamp(17px, 4.6vw, 22px)/1 "Cinzel", serif; letter-spacing: .22em; color: var(--at-ivory); }
+.t-atlas .at-hero-sub { margin: 0; font: 400 13.5px/1.5 var(--t-ui); color: var(--t-muted); max-width: 26ch; }
+
+.t-atlas .at-drape {
+  position: absolute; top: 0; bottom: 0; width: 16px; z-index: 1; background: var(--at-ikat) 0 0 / 120px auto repeat;
+  box-shadow: 0 0 30px rgba(0, 0, 0, .6);
+}
+.t-atlas .at-drape.l { left: 0; }
+.t-atlas .at-drape.r { right: 0; background-position: 60px 0; }
+.t-atlas .at-drape::after { content: ""; position: absolute; top: 0; bottom: 0; width: 4px; background: linear-gradient(90deg, #8a6a2a, #f3dc9a, #8a6a2a); }
+.t-atlas .at-drape.l::after { right: 0; }
+.t-atlas .at-drape.r::after { left: 0; }
+.t-atlas .at-drape .at-cur-fold { background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .45) 0, rgba(255, 255, 255, .12) 30%, rgba(0, 0, 0, .45) 60%); background-size: 22px 100%; }
+
+/* ================= LETTER ================= */
+.t-atlas .at-letter {
+  background: var(--at-ivory); color: var(--at-indigo); display: grid; gap: 56px; justify-items: center; overflow: hidden;
+  --t-muted: rgba(21, 26, 68, .64);
+}
+.t-atlas .at-letter::before {
+  content: ""; position: absolute; inset: 0; background: var(--at-suzani) center / cover; opacity: .07; mix-blend-mode: multiply; pointer-events: none;
+}
+.t-atlas .at-letter::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='22'%3E%3Crect width='40' height='22' fill='%2322408f'/%3E%3Cpath d='M0 11 L10 2 L20 11 L10 20Z M20 11 L30 2 L40 11 L30 20Z' fill='%232f9fb4'/%3E%3Ccircle cx='10' cy='11' r='3' fill='%23f4ecdc'/%3E%3Ccircle cx='30' cy='11' r='3' fill='%23c9a24b'/%3E%3C/svg%3E") repeat-x;
+}
+.t-atlas .at-lt-text { position: relative; max-width: 560px; display: grid; justify-items: center; gap: 16px; }
+.t-atlas .at-lt-motif { width: 110px; height: 110px; margin-bottom: 6px; }
+.t-atlas .at-lt-motif .at-med { width: 100%; height: 100%; }
+.t-atlas .at-letter .at-cap { color: var(--at-pom); }
+.t-atlas .at-lt-greet { margin: 0; font: italic 500 clamp(34px, 9vw, 52px)/1.05 var(--t-display); color: var(--at-pom); }
+.t-atlas .at-lt-msg { margin: 0; font: 400 clamp(22px, 6vw, 30px)/1.42 var(--t-display); color: var(--at-indigo); text-wrap: pretty; }
+.t-atlas .at-lt-sign { display: grid; gap: 8px; justify-items: center; margin-top: 10px; }
+.t-atlas .at-lt-sign small { font: 400 15px/1 var(--t-display); font-style: italic; color: var(--t-muted); }
+.t-atlas .at-lt-sign b { font: 600 15px/1.4 var(--t-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--at-indigo); }
+.t-atlas .at-lt-fig { position: relative; margin: 0; width: min(78vw, 400px); }
+.t-atlas .at-lt-photo {
+  aspect-ratio: 3 / 4; overflow: hidden; border-radius: 999px 999px 0 0; background: #d9cdb4;
+  box-shadow: 0 0 0 1px rgba(201, 162, 75, .7), 0 0 0 9px var(--at-ivory), 0 0 0 10px rgba(201, 162, 75, .55), 0 30px 60px -30px rgba(21, 26, 68, .6);
+}
+.t-atlas .at-lt-photo img { width: 100%; height: 100%; object-fit: cover; }
+.t-atlas .at-lt-fig figcaption { margin-top: 26px; font: italic 400 20px/1 var(--t-display); color: var(--at-pom); }
+
+/* medallion (shared) */
+.t-atlas .at-med { display: block; overflow: visible; }
+.t-atlas .at-med-draw { fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; }
+.t-atlas .at-med-stitch { fill: none; stroke: var(--at-gold); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 5 3.2; }
+.t-atlas .at-med-ghost path { fill: none; stroke: currentColor; stroke-width: .7; opacity: .14; }
+.t-atlas .at-letter .at-med-stitch { stroke: var(--at-pom); }
+.t-atlas .at-letter .at-med { color: var(--at-indigo); }
+
+/* ================= KASHTA (pinned) ================= */
+.t-atlas .at-kashta { position: relative; background: var(--at-night); }
+.t-atlas .at-ks-pin {
+  position: relative; height: 100svh; overflow: hidden; display: grid; grid-template-rows: auto 1fr auto; padding: 64px 18px 42px; text-align: center;
+}
+.t-atlas .at-ks-bg { position: absolute; inset: 0; opacity: .22; }
+.t-atlas .at-ks-bg img { width: 100%; height: 100%; object-fit: cover; }
+.t-atlas .at-ks-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 50%, rgba(11, 14, 42, .35), var(--at-night) 85%); }
+.t-atlas .at-ks-head { position: relative; display: grid; gap: 12px; }
+.t-atlas .at-ks-head .at-h2 { font-size: clamp(34px, 9.5vw, 72px); }
+.t-atlas .at-ks-stage { position: relative; display: grid; place-items: center; min-height: 0; }
+.t-atlas .at-ks-med { position: absolute; width: min(118vw, 74svh, 760px); height: auto; aspect-ratio: 1; color: var(--at-goldl); opacity: .95; will-change: transform; }
+.t-atlas .at-ks-syms { position: relative; width: 100%; height: 100%; max-width: 980px; }
+.t-atlas .at-sym {
+  position: absolute; margin: 0; width: min(46vw, 230px); display: grid; gap: 10px; justify-items: center;
+}
+.t-atlas .at-sym-ph {
+  width: 100%; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 999px 999px 4px 4px; background: #1c2459;
+  box-shadow: 0 0 0 1px rgba(236, 211, 148, .7), 0 0 0 6px rgba(11, 14, 42, .9), 0 0 0 7px rgba(236, 211, 148, .4), 0 26px 50px -20px rgba(0, 0, 0, .8);
+}
+.t-atlas .at-sym-ph img { width: 100%; height: 100%; object-fit: cover; }
+.t-atlas .at-sym figcaption { display: grid; gap: 4px; padding: 10px 12px; background: rgba(11, 14, 42, .82); border: 1px solid rgba(236, 211, 148, .25); }
+.t-atlas .at-sym b { font: 500 13px/1 "Cinzel", serif; letter-spacing: .26em; text-transform: uppercase; color: var(--at-goldl); }
+.t-atlas .at-sym span { font: italic 400 15px/1.3 var(--t-display); color: var(--at-ivory); }
+.t-atlas .at-sym { left: 50%; top: 50%; margin: calc(min(58vw, 270px) * -.78) 0 0 calc(min(58vw, 270px) / -2); width: min(58vw, 270px); }
+.t-atlas .at-ks-end { position: relative; margin: 0; font: italic 500 clamp(22px, 6vw, 34px)/1.2 var(--t-display); color: var(--at-goldl); }
+
+/* ================= DATE — mosaic ================= */
+.t-atlas .at-date { display: grid; justify-items: center; gap: 22px; background: linear-gradient(180deg, var(--at-night), var(--at-indigo)); }
+.t-atlas .at-mz { position: relative; width: min(84vw, 420px); margin: 18px 0 8px; }
+.t-atlas .at-mz-grid {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; padding: 3px; background: #8a6a2a;
+  box-shadow: 0 0 0 1px var(--at-goldl), 0 0 0 8px var(--at-indigo), 0 0 0 9px rgba(236, 211, 148, .5), 0 40px 80px -30px rgba(0, 0, 0, .8);
+}
+.t-atlas .at-mz-t { display: block; aspect-ratio: 1; will-change: transform; }
+.t-atlas .at-mz-t svg { display: block; width: 100%; height: 100%; }
+.t-atlas .at-mz-face {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 66%; aspect-ratio: 4 / 5;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  background: radial-gradient(90% 70% at 50% 35%, #1a2058, #0b0e2a); border-radius: 999px 999px 6px 6px;
+  box-shadow: 0 0 0 1.5px var(--at-goldl), 0 0 0 7px rgba(11, 14, 42, .9), 0 0 0 8px rgba(236, 211, 148, .55), 0 30px 60px rgba(0, 0, 0, .5);
+}
+.t-atlas .at-mz-wd { font: 500 11px/1 "Cinzel", serif; letter-spacing: .32em; text-transform: uppercase; color: var(--at-goldl); }
+.t-atlas .at-mz-day { font: 500 clamp(84px, 26vw, 130px)/.9 var(--t-display); }
+.t-atlas .at-mz-my { font: italic 500 clamp(20px, 5.4vw, 26px)/1 var(--t-display); color: var(--at-ivory); }
+.t-atlas .at-mz-time { margin-top: 6px; padding: 6px 12px; border: 1px solid rgba(236, 211, 148, .4); font: 500 12px/1 var(--t-ui); letter-spacing: .2em; text-transform: uppercase; color: var(--at-ivory); }
+.t-atlas .at-count { display: grid; gap: 16px; justify-items: center; margin-top: 16px; }
+.t-atlas .at-clock { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: min(92vw, 440px); }
+.t-atlas .at-clock-u {
+  display: grid; gap: 8px; justify-items: center; padding: 16px 4px 12px; background: var(--at-cobalt); position: relative;
+  box-shadow: inset 0 0 0 1px rgba(236, 211, 148, .5), inset 0 0 0 4px var(--at-cobalt), inset 0 0 0 5px rgba(47, 159, 180, .7);
+}
+.t-atlas .at-clock-u b { font: 500 clamp(30px, 9vw, 44px)/1 var(--t-display); color: var(--at-ivory); font-variant-numeric: tabular-nums; }
+.t-atlas .at-clock-u span { font: 500 10px/1 var(--t-ui); letter-spacing: .18em; text-transform: uppercase; color: var(--at-goldl); }
+.t-atlas .at-clock-done { color: var(--t-muted); }
+.t-atlas .at-cal .fx-cal-main { border-color: rgba(236, 211, 148, .5); color: var(--at-goldl); }
+
+/* ================= VENUE ================= */
+.t-atlas .at-venue { background: var(--at-indigo); display: grid; gap: 40px; justify-items: center; }
+.t-atlas .at-vn-head { display: grid; gap: 14px; max-width: 640px; }
+.t-atlas .at-vn-head .at-h2 { font-size: clamp(38px, 10vw, 70px); }
+.t-atlas .at-vn-head p { margin: 0; color: var(--t-muted); font-size: 16px; }
+.t-atlas .at-vn-grid { display: grid; gap: 28px; width: min(100%, 960px); }
+.t-atlas .at-vn-door {
+  width: min(70vw, 340px); justify-self: center; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 999px 999px 4px 4px; background: #1c2459;
+  box-shadow: 0 0 0 1px var(--at-goldl), 0 0 0 7px var(--at-indigo), 0 0 0 8px rgba(236, 211, 148, .45);
+}
+.t-atlas .at-vn-door img { width: 100%; height: 120%; object-fit: cover; }
+.t-atlas .at-map { border-color: rgba(236, 211, 148, .35); text-align: left; }
+.t-atlas .at-map .fx-map-label { background: #121741; }
+.t-atlas .at-map .fx-map-links a { color: var(--at-ivory); }
+.t-atlas .at-map .fx-map-links a:first-child { color: var(--at-night); }
+
+/* ================= RSVP ================= */
+.t-atlas .at-rsvp { background: var(--at-ivory); color: var(--at-indigo); --t-ink: #151a44; --t-muted: rgba(21, 26, 68, .62); --t-line: rgba(21, 26, 68, .2); --t-btn-bg: #9b1d33; --t-btn-ink: #f4ecdc; --t-accent: #9b1d33; --t-field: #fff; }
+.t-atlas .at-rsvp .at-cap { color: var(--at-pom); }
+.t-atlas .at-rsvp .at-h2 { color: var(--at-indigo); }
+.t-atlas .at-rsvp-card {
+  position: relative; width: min(100%, 520px); margin: 0 auto; background: #fbf6ec; text-align: center;
+  box-shadow: 0 0 0 1px rgba(201, 162, 75, .6), 0 0 0 10px #fbf6ec, 0 0 0 11px rgba(201, 162, 75, .4), 0 40px 70px -40px rgba(21, 26, 68, .5);
+}
+.t-atlas .at-rsvp-card::before {
+  content: ""; position: absolute; inset: -11px -11px auto; height: 14px; z-index: 1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Crect width='28' height='14' fill='%2322408f'/%3E%3Cpath d='M0 7 L7 0 L14 7 L7 14Z M14 7 L21 0 L28 7 L21 14Z' fill='%232f9fb4'/%3E%3Ccircle cx='7' cy='7' r='2' fill='%23f4ecdc'/%3E%3Ccircle cx='21' cy='7' r='2' fill='%23c9a24b'/%3E%3C/svg%3E") repeat-x;
+}
+.t-atlas .at-rsvp-ph { height: 190px; overflow: hidden; background: #e6dcc6; }
+.t-atlas .at-rsvp-ph img { width: 100%; height: 100%; object-fit: cover; }
+.t-atlas .at-rsvp-in { display: grid; gap: 12px; padding: 34px 24px 30px; }
+.t-atlas .at-rsvp-sub { margin: 0 0 12px; color: var(--t-muted); font-size: 15px; }
+.t-atlas .at-rsvp-form { text-align: left; }
+
+/* ================= WISHES ================= */
+.t-atlas .at-wish { background: var(--at-night); display: grid; gap: 36px; justify-items: center; }
+.t-atlas .at-wish-head { display: grid; gap: 12px; }
+.t-atlas .at-wish-head p { margin: 0; color: var(--t-muted); }
+.t-atlas .at-wish-box { width: min(100%, 480px); text-align: left; }
+.t-atlas .at-wishes .fx-wish { background: var(--at-indigo); border-color: rgba(236, 211, 148, .32); box-shadow: inset 0 0 0 5px var(--at-indigo), inset 0 0 0 6px rgba(47, 159, 180, .35), 0 24px 40px -26px rgba(0, 0, 0, .8); }
+
+/* ================= ENDING ================= */
+.t-atlas .at-end { position: relative; min-height: 100svh; display: grid; place-items: center; overflow: hidden; text-align: center; padding: 60px 22px; }
+.t-atlas .at-end-bg { position: absolute; inset: 0; }
+.t-atlas .at-end-bg img { width: 100%; height: 100%; object-fit: cover; }
+.t-atlas .at-end-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--at-night), rgba(11, 14, 42, .45) 40%, rgba(11, 14, 42, .9)); }
+.t-atlas .at-end-in { position: relative; display: grid; gap: 18px; justify-items: center; }
+.t-atlas .at-end-names { margin: 0; display: grid; font: italic 500 calc(min(16vw, 110px) * clamp(.55, 7 / var(--at-len), 1))/.95 var(--t-display); overflow-wrap: anywhere; }
+.t-atlas .at-end-amp { display: block; font-size: .45em; margin: .1em 0; }
+.t-atlas .at-end-date { margin: 0; font: 500 12px/1.6 var(--t-ui); letter-spacing: .24em; text-transform: uppercase; color: var(--at-ivory); }
+.t-atlas .at-credit { background: var(--at-night); }
+
+/* ================= MUSIC — doira ================= */
+.t-atlas .at-music {
+  position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 45; width: 62px; height: 62px; padding: 0; border: 0; border-radius: 50%;
+  background: none; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .5));
+}
+.t-atlas .at-music svg { width: 100%; height: 100%; display: block; }
+.t-atlas .at-music-rim { fill: #3a2410; stroke: url(#atGoldG); stroke-width: 3; }
+.t-atlas .at-music-skin { fill: rgba(11, 14, 42, .55); }
+.t-atlas .at-music-rings circle { fill: url(#atGoldG); }
+.t-atlas .at-music-rings { transform-origin: 50px 50px; animation: fxSpin 6s linear infinite; animation-play-state: paused; }
+.t-atlas .at-music.on .at-music-rings { animation-play-state: running; }
+.t-atlas .at-music-ico { fill: #f4ecdc; stroke: #f4ecdc; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ================= DESKTOP ================= */
+@media (min-width: 900px) {
+  .t-atlas .at-cur { background-size: 230px auto; }
+  .t-atlas .at-drape { width: clamp(60px, 7vw, 120px); background-size: 200px auto; }
+  .t-atlas .at-drape .at-cur-fold { background-size: 40px 100%; }
+  .t-atlas .at-cur.r { background-position: 115px 184px; }
+  .t-atlas .at-g-seal { width: 168px; height: 168px; margin: -84px; }
+  .t-atlas .at-g-ini { font-size: 24px; }
+  .t-atlas .at-sec { padding: 150px 48px; }
+  .t-atlas .at-hero { padding-top: 40px; }
+  .t-atlas .at-letter { grid-template-columns: 1.1fr .9fr; align-items: center; gap: 80px; max-width: none; padding-inline: max(48px, calc(50% - 560px)); }
+  .t-atlas .at-lt-text { justify-self: end; }
+  .t-atlas .at-lt-fig { justify-self: start; width: min(36vw, 420px); }
+  .t-atlas .at-ks-pin { padding: 80px 48px 56px; }
+  .t-atlas .at-ks-syms { display: flex; justify-content: center; align-items: center; gap: clamp(24px, 4vw, 64px); }
+  .t-atlas .at-sym { position: relative; left: auto; top: auto; margin: 0; width: min(19vw, 250px, 30svh); }
+  .t-atlas .at-sym figcaption { width: 100%; }
+  .t-atlas .at-vn-grid { grid-template-columns: .8fr 1.2fr; align-items: center; }
+  .t-atlas .at-vn-door { width: 100%; }
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  .t-atlas .at-cur-sheen::before, .t-atlas .at-g-seal, .t-atlas .at-g-hint, .t-atlas .at-music-rings { animation: none; }
+}
+.lite .t-atlas .at-cur-sheen { display: none; }
+.lite .t-atlas .at-g-seal { animation: none; }

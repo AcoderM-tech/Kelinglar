@@ -1,0 +1,44 @@
+/* Barcha shablonlar uchun umumiy asos. Har bir shablon --t-* o'zgaruvchilarini o'zi beradi. */
+.invite {
+  --t-bg: #fff;
+  --t-ink: #1d1d1f;
+  --t-muted: #6b6b70;
+  --t-accent: #b8893b;
+  --t-line: rgba(0, 0, 0, .1);
+  --t-card: #fff;
+  --t-field: #fff;
+  --t-btn-bg: #1d1d1f;
+  --t-btn-ink: #fff;
+  --t-display: Georgia, serif;
+  --t-body: system-ui, sans-serif;
+  min-height: 100vh;
+  background: var(--t-bg);
+  color: var(--t-ink);
+  font-family: var(--t-body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
+  position: relative;
+}
+.invite *, .invite *::before, .invite *::after { box-sizing: border-box; }
+.invite a { color: inherit; }
+.invite :where(button, input, textarea, select) { font: inherit; color: inherit; }
+.invite button { cursor: pointer; }
+.invite :focus-visible { outline: 2px solid var(--t-accent); outline-offset: 3px; }
+.invite img { max-width: none; }
+body { margin: 0; }
+
+.invite-loading { position: fixed; inset: 0; background: #0e0c0f; }
+.invite-loading::after { content: ""; position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .15); border-top-color: rgba(255, 255, 255, .7); animation: fxSpin .9s linear infinite; }
+
+/* ---------- yengil rejim (kuchsiz Android telefonlar) ---------- */
+.lite *, .lite *::before, .lite *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.lite .fx-grain { display: none !important; }
+
+/* Bepul tarif: "Namuna" belgisi (har qanday shablon ustida) */
+.kl-watermark { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 9000; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 8px; border-radius: 999px; background: rgba(20, 16, 20, .78); color: #fff; text-decoration: none; font: 500 12px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); white-space: nowrap; }
+.kl-watermark b { padding: 4px 9px; border-radius: 999px; background: #fff; color: #17131a; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 10.5px; }
+.kl-watermark span { opacity: .85; }
+.lite .kl-watermark { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(20, 16, 20, .9); }

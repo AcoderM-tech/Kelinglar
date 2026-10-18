@@ -1,0 +1,119 @@
+/* ==========================================================================
+   CREATE INVITATION PAGE (Sneat Clean White Theme Override)
+   ========================================================================== */
+.dp-create-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+:where(.dashboard-shell) .dp-create-page .kb {
+  margin: 0;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid var(--ds-border-light);
+  border-radius: var(--ds-radius);
+  box-shadow: var(--ds-shadow-card);
+  color: var(--ds-heading);
+  --kb-bg: #ffffff;
+  --kb-ink: var(--ds-heading);
+  --kb-mut: var(--ds-muted);
+  --kb-line: var(--ds-border-light);
+  --kb-card: #fbfbfd;
+}
+
+:where(.dashboard-shell) .dp-create-page .kb::before {
+  display: none;
+}
+
+:where(.dashboard-shell) .dp-create-page .kb-head {
+  display: none;
+}
+
+:where(.dashboard-shell) .dp-create-page .kb-body {
+  width: 100%;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: 32px;
+}
+
+:where(.dashboard-shell) .dp-create-page .kb-step-head b {
+  font-family: var(--sans);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ds-heading);
+}
+
+:where(.dashboard-shell) .dp-create-page .kb-step-head i {
+  color: var(--ds-heading);
+  border-color: var(--ds-border-light);
+  background: #fbfbfd;
+}
+
+:where(.dashboard-shell) .dp-create-page .kb-step.open .kb-step-head i {
+  background: var(--ds-brand);
+  color: #ffffff;
+}
+
+:where(.dashboard-shell) .dp-create-page .kb-progress button {
+  color: var(--ds-text);
+  box-shadow: inset 0 0 0 1px var(--ds-border-light);
+}
+
+:where(.dashboard-shell) .dp-create-page .kb-progress button.on {
+  background: var(--ds-brand);
+  color: #ffffff;
+}
+
+:where(.dashboard-shell) .dp-create-page .kb-progress button.on i {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+:where(.dashboard-shell) .dp-create-page .kb-tpls button {
+  background: #ffffff;
+  border: 1px solid var(--ds-border-light);
+  box-shadow: 0 1px 3px rgba(67, 89, 113, 0.08);
+  color: var(--ds-heading);
+}
+
+:where(.dashboard-shell) .dp-create-page .kb-tpls button:hover {
+  border-color: var(--ds-brand);
+}
+
+:where(.dashboard-shell) .dp-create-page .kb-tpls button.on {
+  border-color: var(--ds-brand);
+  box-shadow: 0 0 0 2px var(--ds-brand);
+}
+
+:where(.dashboard-shell) .dp-create-page .kb-field input,
+:where(.dashboard-shell) .dp-create-page .kb-field textarea {
+  color: var(--ds-heading);
+  border-bottom: 1.5px solid var(--ds-border-light);
+  font-family: var(--sans);
+  font-size: 1rem;
+}
+
+:where(.dashboard-shell) .dp-create-page .kb-field input:focus,
+:where(.dashboard-shell) .dp-create-page .kb-field textarea:focus {
+  border-color: var(--ds-brand);
+}
+
+:where(.dashboard-shell) .dp-create-page .kb-next {
+  background: var(--ds-brand);
+  color: #ffffff;
+  border-radius: var(--ds-radius);
+  box-shadow: 0 2px 4px 0 rgba(121, 26, 46, 0.4);
+}
+
+:where(.dashboard-shell) .dp-create-page .kb-stage {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(67, 89, 113, 0.15);
+  border: 1px solid var(--ds-border-light);
+}
+
+@media (max-width: 1024px) {
+  :where(.dashboard-shell) .dp-create-page .kb-body {
+    grid-template-columns: 1fr;
+  }
+}

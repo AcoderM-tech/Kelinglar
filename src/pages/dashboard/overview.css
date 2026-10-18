@@ -1,0 +1,713 @@
+/* ==========================================================================
+   OFFICIAL SNEAT DASHBOARD OVERVIEW STYLING
+   ========================================================================== */
+.sneat-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.sneat-row {
+  display: grid;
+  gap: 24px;
+}
+
+.sneat-row > * {
+  min-width: 0;
+}
+
+.row-hero {
+  grid-template-columns: 2fr 1fr 1fr;
+}
+
+.row-analytics {
+  grid-template-columns: 2fr 1fr;
+}
+
+.row-tables {
+  grid-template-columns: 2fr 1fr;
+}
+
+/* Base Sneat Card */
+.sneat-card {
+  background: var(--ds-card);
+  border-radius: var(--ds-radius);
+  border: 1px solid var(--ds-border-light);
+  box-shadow: var(--ds-shadow-card);
+  padding: 24px;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.sneat-card:hover {
+  box-shadow: var(--ds-shadow-hover);
+}
+
+.sneat-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--ds-heading);
+  line-height: 1.35;
+}
+
+.card-subtitle {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--ds-muted);
+  margin-top: 3px;
+}
+
+/* ==========================================================================
+   CONGRATULATIONS SNEAT HERO CARD
+   ========================================================================== */
+.card-congrats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.congrats-content {
+  max-width: 65%;
+  z-index: 2;
+}
+
+.congrats-title {
+  margin: 0 0 10px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ds-brand);
+}
+
+.congrats-sub {
+  margin: 0 0 20px;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ds-text);
+}
+
+.congrats-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.congrats-illustration {
+  position: relative;
+  width: 140px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.congrats-illustration img {
+  width: 140px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Buttons Sneat */
+.btn-sneat-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: var(--ds-radius);
+  background: var(--ds-brand);
+  color: #ffffff !important;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  box-shadow: 0 2px 4px 0 rgba(121, 26, 46, 0.4);
+  transition: all 0.16s ease;
+}
+
+.btn-sneat-primary:hover {
+  background: var(--ds-brand-hover);
+  transform: translateY(-1px);
+}
+
+.btn-sneat-primary.sm {
+  padding: 6px 14px;
+  font-size: 0.8125rem;
+}
+
+.btn-sneat-primary.w-100 {
+  width: 100%;
+  justify-content: center;
+}
+
+.btn-sneat-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 16px;
+  border-radius: var(--ds-radius);
+  border: 1px solid var(--ds-brand);
+  background: transparent;
+  color: var(--ds-brand);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.16s ease;
+}
+
+.btn-sneat-outline:hover {
+  background: var(--ds-brand-light);
+}
+
+.btn-sneat-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ds-brand);
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   METRIC CARD SNEAT
+   ========================================================================== */
+.card-metric {
+  display: flex;
+  flex-direction: column;
+}
+
+.metric-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.metric-avatar {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--ds-radius);
+}
+
+.metric-avatar.success {
+  background: var(--ds-success-bg);
+  color: var(--ds-success);
+}
+
+.metric-avatar.brand {
+  background: var(--ds-brand-light);
+  color: var(--ds-brand);
+}
+
+.metric-dropdown-btn {
+  background: transparent;
+  border: none;
+  color: var(--ds-muted);
+  cursor: pointer;
+  padding: 4px;
+}
+
+.metric-dropdown-btn:hover {
+  color: var(--ds-heading);
+}
+
+.metric-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ds-muted);
+  margin-bottom: 6px;
+}
+
+.metric-main-val {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.metric-number {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ds-heading);
+  line-height: 1.2;
+}
+
+.growth-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.growth-badge.positive {
+  color: var(--ds-success);
+}
+
+.growth-badge.gold {
+  color: var(--ds-gold);
+}
+
+.rotate-up {
+  transform: rotate(-45deg);
+}
+
+.metric-footer-note {
+  font-size: 0.75rem;
+  color: var(--ds-muted);
+}
+
+/* ==========================================================================
+   CLEAN EVENT DETAILS (No Half Photo)
+   ========================================================================== */
+.badge-pill.active {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-brand-light);
+  color: var(--ds-brand);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.event-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.event-metric-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #fbfbfd;
+  border: 1px solid var(--ds-border-light);
+  border-radius: var(--ds-radius);
+}
+
+.event-box-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--ds-radius);
+  flex-shrink: 0;
+}
+
+.event-box-icon.purple { background: rgba(105, 108, 255, 0.16); color: #696cff; }
+.event-box-icon.brand { background: var(--ds-brand-light); color: var(--ds-brand); }
+.event-box-icon.success { background: var(--ds-success-bg); color: var(--ds-success); }
+.event-box-icon.gold { background: var(--ds-gold-light); color: var(--ds-gold); }
+
+.event-box-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.event-box-info .lbl {
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--ds-muted);
+}
+
+.event-box-info b {
+  font-size: 0.875rem;
+  color: var(--ds-heading);
+}
+
+.event-box-info small {
+  font-size: 0.75rem;
+  color: var(--ds-muted);
+}
+
+.event-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ds-border-light);
+}
+
+.event-progress-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--ds-muted);
+}
+
+.progress-labels b {
+  color: var(--ds-heading);
+}
+
+.progress-bar-track {
+  width: 100%;
+  height: 6px;
+  background: #eceef1;
+  border-radius: 50rem;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--ds-brand);
+  border-radius: 50rem;
+}
+
+/* Distribution */
+.distribution-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.distribution-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dist-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+}
+
+.dist-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ds-text);
+}
+
+.dist-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dist-dot.success { background: var(--ds-success); }
+.dist-dot.warn { background: var(--ds-warn); }
+.dist-dot.danger { background: var(--ds-danger); }
+
+.dist-val {
+  font-weight: 600;
+  color: var(--ds-heading);
+}
+
+.dist-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 50rem;
+  background: #eceef1;
+  overflow: hidden;
+}
+
+.dist-fill {
+  height: 100%;
+  border-radius: 50rem;
+}
+
+.dist-fill.success { background: var(--ds-success); }
+.dist-fill.warn { background: var(--ds-warn); }
+.dist-fill.danger { background: var(--ds-danger); }
+
+.dist-callout-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #fbfbfd;
+  border: 1px solid var(--ds-border-light);
+  border-radius: var(--ds-radius);
+  font-size: 0.75rem;
+  color: var(--ds-muted);
+}
+
+.dist-callout-box svg {
+  color: var(--ds-brand);
+}
+
+/* ==========================================================================
+   SNEAT TABLE
+   ========================================================================== */
+.sneat-table-responsive {
+  overflow-x: auto;
+}
+
+.sneat-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.sneat-table th {
+  padding: 10px 14px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ds-muted);
+  border-bottom: 1px solid var(--ds-border-light);
+  background: #fbfbfd;
+}
+
+.sneat-table td {
+  padding: 12px 14px;
+  font-size: 0.8125rem;
+  color: var(--ds-text);
+  border-bottom: 1px solid var(--ds-border-light);
+  vertical-align: middle;
+}
+
+.sneat-table tr:last-child td {
+  border-bottom: none;
+}
+
+.sneat-avatar-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--ds-border-light);
+  flex-shrink: 0;
+}
+
+.sneat-avatar-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.guest-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.guest-info b {
+  color: var(--ds-heading);
+}
+
+.guest-info small {
+  color: var(--ds-muted);
+}
+
+.text-brand {
+  color: var(--ds-brand) !important;
+  font-style: italic;
+}
+
+.badge-light {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #eceef1;
+  font-size: 0.75rem;
+  color: var(--ds-heading);
+}
+
+.badge-status {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.badge-status.success {
+  background: var(--ds-success-bg);
+  color: var(--ds-success);
+}
+
+.badge-status.gold {
+  background: var(--ds-gold-light);
+  color: var(--ds-gold);
+}
+
+.badge-status.warn {
+  background: var(--ds-warn-bg);
+  color: var(--ds-warn);
+}
+
+/* Telegram Sync */
+.card-telegram-sync {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.tg-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.tg-icon-box {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--ds-radius);
+  background: #229ed9;
+  color: #ffffff;
+}
+
+.card-subtitle-text {
+  margin: 6px 0 16px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ds-text);
+}
+
+.tg-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tg-note {
+  font-size: 0.6875rem;
+  color: var(--ds-muted);
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .row-hero {
+    grid-template-columns: 1fr 1fr;
+  }
+  .card-congrats {
+    grid-column: 1 / -1;
+  }
+  .row-analytics, .row-tables {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .row-hero {
+    grid-template-columns: 1fr;
+  }
+  .congrats-content {
+    max-width: 100%;
+  }
+  .congrats-illustration {
+    display: none;
+  }
+  .event-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .sneat-overview,
+  .sneat-row {
+    gap: 14px;
+  }
+
+  .sneat-overview .sneat-card {
+    padding: 18px;
+  }
+
+  .card-event-details .sneat-card-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .card-event-details .badge-pill {
+    flex: none;
+  }
+
+  .event-footer-bar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .event-footer-bar .btn-sneat-primary {
+    justify-content: center;
+  }
+
+  .card-table-feed .sneat-card-header {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .card-table-feed .sneat-table-responsive {
+    overflow: visible;
+  }
+
+  .card-table-feed .sneat-table,
+  .card-table-feed .sneat-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .card-table-feed .sneat-table thead {
+    display: none;
+  }
+
+  .card-table-feed .sneat-table tr {
+    display: grid;
+    gap: 8px;
+    padding: 14px 0;
+    border-top: 1px solid var(--ds-border-light);
+  }
+
+  .card-table-feed .sneat-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .card-table-feed .sneat-table td:first-child {
+    padding-bottom: 3px;
+  }
+
+  .card-table-feed .sneat-table td[data-label]::before {
+    content: attr(data-label);
+    color: var(--ds-muted);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .card-table-feed .sneat-table td > span {
+    text-align: right;
+  }
+
+  .card-table-feed .guest-info {
+    min-width: 0;
+  }
+}

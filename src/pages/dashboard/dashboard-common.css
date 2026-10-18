@@ -1,0 +1,87 @@
+/* ==========================================================================
+   SNEAT COMMON UI FOUNDATION
+   ========================================================================== */
+.dp-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Page headers completely removed per user design instruction */
+.dp-page-head {
+  display: none !important;
+}
+
+/* Sneat Buttons */
+.dp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: var(--ds-radius);
+  background: var(--ds-brand);
+  color: #ffffff !important;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 2px 4px 0 rgba(121, 26, 46, 0.4);
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.dp-button:hover {
+  background: var(--ds-brand-hover);
+  transform: translateY(-1px);
+}
+
+.dp-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius);
+  background: #ffffff;
+  color: var(--ds-heading);
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(67, 89, 113, 0.05);
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.dp-secondary-button:hover:not(:disabled) {
+  background: #fbfbfd;
+  border-color: var(--ds-muted);
+}
+
+.dp-secondary-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Sneat Card Base */
+.dp-card {
+  background: var(--ds-card);
+  border-radius: var(--ds-radius);
+  border: 1px solid var(--ds-border-light);
+  box-shadow: var(--ds-shadow-card);
+  padding: 24px;
+}
+
+/* Badges */
+.dp-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.dp-badge.success { background: var(--ds-success-bg); color: var(--ds-success); }
+.dp-badge.danger { background: var(--ds-danger-bg); color: var(--ds-danger); }
+.dp-badge.warning { background: var(--ds-warn-bg); color: var(--ds-warn); }
+.dp-badge.info { background: var(--ds-info-bg); color: var(--ds-info); }
+.dp-badge.brand { background: var(--ds-brand-light); color: var(--ds-brand); }

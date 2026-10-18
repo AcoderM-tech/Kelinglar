@@ -1,0 +1,219 @@
+/* ==========================================================================
+   OFFICIAL SNEAT GUESTS CRM & DATA TABLE
+   ========================================================================== */
+.dp-guests-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.row-metrics-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.card-metric-compact {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+}
+
+.metric-icon-box {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--ds-radius);
+  flex-shrink: 0;
+}
+
+.metric-icon-box.purple { background: rgba(105, 108, 255, 0.16); color: #696cff; }
+.metric-icon-box.success { background: var(--ds-success-bg); color: var(--ds-success); }
+.metric-icon-box.warning { background: var(--ds-warn-bg); color: var(--ds-warn); }
+.metric-icon-box.danger { background: var(--ds-danger-bg); color: var(--ds-danger); }
+
+.metric-text-box {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.metric-text-box .lbl {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ds-muted);
+  letter-spacing: 0.05em;
+}
+
+.metric-text-box .val {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ds-heading);
+  line-height: 1.1;
+}
+
+/* Toolbar */
+.sneat-card-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--ds-border-light);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sneat-pill-filter {
+  display: flex;
+  gap: 6px;
+}
+
+.sneat-pill-filter button {
+  padding: 6px 14px;
+  border-radius: var(--ds-radius);
+  border: none;
+  background: transparent;
+  color: var(--ds-text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.sneat-pill-filter button:hover {
+  background: #fbfbfd;
+  color: var(--ds-heading);
+}
+
+.sneat-pill-filter button.active {
+  background: var(--ds-brand-light);
+  color: var(--ds-brand);
+  font-weight: 600;
+}
+
+.sneat-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--ds-radius);
+  border: 1px solid var(--ds-border-light);
+  background: #fbfbfd;
+  min-width: 260px;
+}
+
+.sneat-search-box svg {
+  color: var(--ds-muted);
+}
+
+.sneat-search-box input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.8125rem;
+  color: var(--ds-heading);
+  width: 100%;
+}
+
+.table-badge {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--ds-heading);
+}
+
+@media (max-width: 1100px) {
+  .row-metrics-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .row-metrics-4 {
+    grid-template-columns: 1fr;
+  }
+  .sneat-card-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dp-guests-page .sneat-pill-filter {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .dp-guests-page .sneat-pill-filter button {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .dp-guests-page .sneat-card-toolbar {
+    padding: 14px;
+  }
+
+  .dp-guests-page .sneat-card-toolbar > div:last-child {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .dp-guests-page .sneat-search-box {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .dp-guests-page .sneat-card-toolbar > div:last-child > button {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .dp-guests-page .sneat-table-responsive {
+    overflow: visible;
+  }
+
+  .dp-guests-page .sneat-table,
+  .dp-guests-page .sneat-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .dp-guests-page .sneat-table thead {
+    display: none;
+  }
+
+  .dp-guests-page .sneat-table tr {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 16px;
+    border-bottom: 1px solid var(--ds-border-light);
+  }
+
+  .dp-guests-page .sneat-table td {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .dp-guests-page .sneat-table td:first-child {
+    grid-column: 1 / -1;
+    padding-right: 30px;
+  }
+
+  .dp-guests-page .sneat-table td[data-label]::before {
+    display: block;
+    content: attr(data-label);
+    margin-bottom: 3px;
+    color: var(--ds-muted);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .dp-guests-page .sneat-table td:last-child {
+    position: absolute;
+    top: 13px;
+    right: 12px;
+  }
+}
